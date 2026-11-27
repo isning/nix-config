@@ -16,19 +16,19 @@ lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
     patches = (old.patches or [ ]) ++ [
       (prev.fetchpatch {
         url = "https://github.com/PipeWire/pipewire/commit/eee19d3ed5ea.patch";
-        hash = "sha256-P8Lgowi2p6i4UosVXSGmrzAIgR8nHJMXOlZuiHaG0f4=";
+        hash = "sha256-kunjl7FUDO37QzeDNu66CiemIyq+QTBuYPoZH3DH7WI=";
       })
       (prev.fetchpatch {
         url = "https://github.com/PipeWire/pipewire/commit/641631fa6ed0.patch";
-        hash = "sha256-GCug0n0y/C9xpgmQRHkXhbgOvGsDgCFLelAFsiQ+Sa4=";
+        hash = "sha256-FPZy1f9mFajy+V9fK9Y3d8x7FMbMDg6U6ZD/DD9O2z0=";
       })
       (prev.fetchpatch {
         url = "https://github.com/PipeWire/pipewire/commit/08a92f017e51.patch";
-        hash = "sha256-qrXIaiq+Is0cWWVqVKUPSkUxnBAY1lR6jZmMvmI2TLY=";
+        hash = "sha256-D3hKK13qrZXqQ/lJ/CRb9DYvmUfvhJ2WavUeILUnZXg=";
       })
       (prev.fetchpatch {
         url = "https://github.com/PipeWire/pipewire/commit/f300f5992571.patch";
-        hash = "sha256-wnTjDskXUNr8WcfpwZzEGRzU7iJh2IDGp7+QqMoxY1c=";
+        hash = "sha256-ti268rEJ+QmAlfSHRmOrTMXaHLfR58Od8XPO0gx0sig=";
       })
     ];
     buildInputs = (old.buildInputs or [ ]) ++ [ final.liblhdcv5 ];
