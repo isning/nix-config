@@ -101,6 +101,15 @@ in
     k3sModule
   ];
 
+  # Keep Istio ambient health-probe replies local with Cilium BPF host routing.
+  # https://github.com/cilium/cilium/issues/36022
+  networking.interfaces.lo.ipv4.addresses = [
+    {
+      address = "169.254.7.127";
+      prefixLength = 32;
+    }
+  ];
+
   powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 
   # Reduce Go heap headroom modestly on this single-node control plane.
