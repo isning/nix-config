@@ -19,6 +19,11 @@ in
   modules.desktop.niri.enable = true;
   modules.desktop.nvidia.enable = true;
 
+  home.packages = with pkgs; [
+    antigravity-hub
+    antigravity-cli
+  ];
+
   systemd.user.services.codex-remote-control = {
     Unit.Description = "Codex official Remote Control";
     Service = {

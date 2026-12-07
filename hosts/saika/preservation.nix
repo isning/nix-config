@@ -152,11 +152,14 @@ in
         ".config/cursor"
         ".config/Cursor"
 
+        # Antigravity desktop app
+        ".config/Antigravity"
+
         # ai agents
         ".agents" # skills for all agents
         ".config/agents"
         ".claude"
-        ".gemini"
+        ".gemini" # Gemini and Antigravity app / agy state
         ".codex"
         ".config/opencode"
         ".local/share/opencode"
