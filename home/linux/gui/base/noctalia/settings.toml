@@ -1,4 +1,4 @@
-config_version = 15
+config_version = 20
 
 [idle]
 behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
@@ -45,7 +45,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -73,7 +73,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -101,7 +101,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@sunshine".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -129,7 +129,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -167,4 +167,4 @@ path = "/home/isning/Pictures/Wallpapers/bronia.jpg"
 path = "/home/isning/Pictures/Wallpapers/bronia.jpg"
 
 [widget.tray]
-pinned = [ "tray-icon tray app main", "tray-icon tray app clash-verge-rev-tray", "Sunshine" ]
+pinned = [ "tray-icon tray app main", "tray-icon tray app clash-verge-rev-tray", "Sunshine", "FlClash" ]
