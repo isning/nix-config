@@ -3,6 +3,7 @@
   lib,
   pkgs,
   pkgs-master,
+  pkgs-stable,
   ...
 }:
 let
@@ -44,7 +45,8 @@ in
         actionlint # GitHub Actions linter
 
         #-- dockerfile
-        hadolint # Dockerfile linter
+        # The unstable language-docker dependency rejects the bundled GHC time version.
+        (if stdenv.hostPlatform.isLinux then pkgs-stable.hadolint else hadolint)
         dockerfile-language-server
 
         #-- markdown
