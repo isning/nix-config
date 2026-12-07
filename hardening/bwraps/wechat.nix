@@ -15,21 +15,19 @@ let
   pname = "wechat";
   # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/we/wechat/package.nix
   sources = {
-    # use https://web.archive.org/save to archive the Linux versions
-    # add `if_` at the end of timestamps to avoid toolbar insertion
-    # for a more complicated guide, see https://en.wikipedia.org/wiki/Help:Using_the_Wayback_Machine
+    # Tencent reuses these download URLs. The hashes pin the verified AppImages.
     aarch64-linux = {
-      version = "4.1.1.4";
+      version = "4.1.13";
       src = fetchurl {
-        url = "https://web.archive.org/web/20260311102559if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
-        hash = "sha256-YlWJxT62tXDaNwYVpsPMC5elFH8fsbI1HjTQn6ePiPo=";
+        url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
+        hash = "sha256-FmBttAHNzYKh6NSdtFtX8bwTW4AQC4BD5UmLn1UHC70=";
       };
     };
     x86_64-linux = {
-      version = "4.1.1.4";
+      version = "4.1.13";
       src = fetchurl {
-        url = "https://web.archive.org/web/20260311102439if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
-        hash = "sha256-XxAvFnlljqurGPDgRr+DnuCKbdVvgXBPh02DLHY3Oz8=";
+        url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
+        hash = "sha256-ZbFSuutgutjU8bjlq/gAse/WHkKUUh1pQFgQFos/wsM=";
       };
     };
   };
@@ -41,7 +39,21 @@ let
   appimageContents = appimageTools.extract {
     inherit pname version src;
     postExtract = ''
-      patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/wechat/wechat
+      cd "$out"
+      sha256sum --check <(printf '%s  wechat-payload.tar\n' "$(cat wechat-payload.sha256)")
+      mkdir app
+      tar -xf wechat-payload.tar -C app
+      unlink wechat-payload.tar
+
+      if patchelf --print-needed app/wechat | grep -Fxq libtiff.so.5; then
+        patchelf --replace-needed libtiff.so.5 libtiff.so app/wechat
+      fi
+
+      cat > AppRun <<'EOF'
+      #!/bin/bash
+      export APPDIR="$(dirname -- "$0")/app"
+      exec "$APPDIR/wechat" "$@"
+      EOF
     '';
   };
 in
