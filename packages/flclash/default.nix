@@ -1,15 +1,15 @@
 { pkgs }:
 let
-  version = "0.9.5-pre.1";
+  version = "0.9.5";
   arm = pkgs.stdenv.hostPlatform.isAarch64;
   arch = if arm then "arm64" else "amd64";
   src = pkgs.fetchurl {
     url = "https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-${arch}.AppImage";
     sha256 =
       if arm then
-        "24de3aac52816c6a15ffca8308ae804e0bdbedd7658541ea9a206e148395b61a"
+        "31758bc37bbd4d86b59d7ce7a52b3bf4678a397d77649d25d4ac819f65b6e0be"
       else
-        "e87685f91ff9940fc0665ce0b8d1ffad8638fe474d0df121df1b078db256ed0a";
+        "aea1c4b7646b3149512369347e80abd1a7f05e1a7340d13750a4984125a789ef";
   };
   contents = pkgs.appimageTools.extract {
     pname = "flclash";
