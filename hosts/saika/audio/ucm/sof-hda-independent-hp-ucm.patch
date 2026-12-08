@@ -25,18 +25,108 @@ diff --git a/Intel/sof-hda-dsp-independent-hp/sof-hda-dsp.conf b/Intel/sof-hda-d
  	Comment "Play HiFi quality Music"
  }
  
+@@ -86,8 +92,39 @@
+ If.HdmiIec61937 {
+ 	Condition {
+ 		Type RegexMatch
+ 		Regex "((^|,)[345](,|$))"
+ 		String "${var:Iec61937Pcms1}"
+ 	}
+ 	True.Macro.save_hdmi_cfg.HdmiPCMSave { Name "42-sof-hdmi" }
+ }
++
++If.SpeakerTuneRegMbdrc {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Reg MBDRC switch'"
++	}
++	True.BootSequence [
++		cset "name='Post Mixer Analog Reg MBDRC switch' on"
++	]
++}
++
++If.SpeakerTuneMusicMbdrc {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Music MBDRC switch'"
++	}
++	True.BootSequence [
++		cset "name='Post Mixer Analog Music MBDRC switch' off"
++	]
++}
++
++If.SpeakerPreDspVolume {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Playback Volume'"
++	}
++	True.BootSequence [
++		cset "name='Speaker Playback Volume' 100%"
++		cset "name='Master Playback Volume' 100%"
++	]
++}
 diff --git a/Intel/sof-hda-dsp-independent-hp/HiFi.conf b/Intel/sof-hda-dsp-independent-hp/HiFi.conf
 --- a/Intel/sof-hda-dsp-independent-hp/HiFi.conf
 +++ b/Intel/sof-hda-dsp-independent-hp/HiFi.conf
-@@ -8,7 +8,7 @@
+@@ -8,10 +8,57 @@
  	Value.TQ "HiFi"
  }
-
+ 
 -Include.hda-analog.File "/HDA/HiFi-analog.conf"
++If.SpeakerTuneRegMbdrc {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Reg MBDRC switch'"
++	}
++	True {
++		SectionVerb {
++			EnableSequence [
++				cset "name='Post Mixer Analog Reg MBDRC switch' on"
++			]
++		}
++	}
++}
++
++If.SpeakerTuneMusicMbdrc {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Music MBDRC switch'"
++	}
++	True {
++		SectionVerb {
++			EnableSequence [
++				cset "name='Post Mixer Analog Music MBDRC switch' off"
++			]
++		}
++	}
++}
++
 +Include.hda-analog.File "/HDA/HiFi-independent-hp-analog.conf"
-
+ 
  Include.sof-analog.File "HiFi-sof.conf"
-
+ 
++If.SpeakerPreDspVolume {
++	Condition {
++		Type ControlExists
++		Control "name='Post Mixer Analog Playback Volume'"
++	}
++	True {
++		SectionDevice."Speaker" {
++			EnableSequence [
++				cset "name='Speaker Playback Volume' 100%"
++				cset "name='Master Playback Volume' 100%"
++			]
++			Value {
++				PlaybackMixerElem "Post Mixer Analog"
++				PlaybackVolume "Post Mixer Analog Playback Volume"
++			}
++		}
++	}
++}
++
+ If.dmic {
+ 	Condition {
+ 		Type String
 diff --git a/HDA/HiFi-independent-hp-analog.conf b/HDA/HiFi-independent-hp-analog.conf
 --- a/HDA/HiFi-independent-hp-analog.conf
 +++ b/HDA/HiFi-independent-hp-analog.conf

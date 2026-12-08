@@ -247,6 +247,11 @@
       url = "github:isning/nixos-hardware";
     };
 
+    speaker-tune = {
+      url = "github:isning/speaker-tune";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # for waydroid
     nur-ataraxiasjel.url = "github:AtaraxiaSjel/nur";
   };

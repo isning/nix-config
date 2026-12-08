@@ -1468,6 +1468,7 @@
         "pre-commit-hooks": "pre-commit-hooks_2",
         "preservation": "preservation",
         "rust-overlay": "rust-overlay_3",
+        "speaker-tune": "speaker-tune",
         "wallpapers": "wallpapers"
       }
     },
@@ -1554,6 +1555,26 @@
       "original": {
         "owner": "thomashoneyman",
         "repo": "slimlock",
+        "type": "github"
+      }
+    },
+    "speaker-tune": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796714156,
+        "narHash": "sha256-nUJiyHQYKmZF/lCc1AE9cH/Rd4rwP42ON0Y/Jg3fGfg=",
+        "owner": "isning",
+        "repo": "speaker-tune",
+        "rev": "33eb902b367df19049d97e5167ff24952aac370a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "isning",
+        "repo": "speaker-tune",
         "type": "github"
       }
     },

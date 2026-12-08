@@ -59,27 +59,25 @@ in
   };
 
   hardware.audio = {
-    # now working well
-    # speaker-tuning = {
-    #   enable = true;
-    #   instances."internal-spk" = {
-    #     enable = true;
-    #     nodeTarget = "alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink";
-    #     description = "Speaker";
-    #     splAtZeroDbVolume = 74.0;
-    #     # standard = "ISO226-2023";
-    #     # hardClip = false;
-    #     # hardClipRange = 3.5;
-    #     # description = "Integrated Speaker w/ Tuning";
-    #   };
-    # };
-
     noise-suppression = {
       enable = true;
       instances."internal-dmic" = {
         enable = true;
         nodeTarget = "alsa_input.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Mic1__source";
         # description = "DeepFilter Noise Canceling Source (Stereo)";
+      };
+    };
+  };
+
+  services.speaker-tune = {
+    enable = true;
+    calibrationXml = ./audio/thinkbook16p-tuning.xml;
+    endpoints.speaker = {
+      nodeTarget = "alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink";
+      defaultProfile = "music";
+      hardwareOffload = {
+        enable = true;
+        alsaCard = "sofhdadsp";
       };
     };
   };

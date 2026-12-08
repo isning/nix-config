@@ -46,7 +46,12 @@ let
         export ALSA_CONFIG_DIR=$PWD/source/tools/topology/topology2
         alsatplg -I "$ALSA_CONFIG_DIR" \
           -D "HDA_CONFIG=mix,INDEPENDENT_HP=true,NUM_DMICS=2,DMIC0_ID=7,DMIC1_ID=8,DMIC0_ENHANCED_CAPTURE=true,EFX_DMIC0_TDFB_PARAMS=line2_generic_pm10deg,EFX_DMIC0_DRC_PARAMS=dmic_default" \
-          -p -c sof-hda-generic.conf -o sof-hda-generic-independent-hp.tplg
+          -p -c sof-hda-generic.conf -o sof-hda-generic-independent-hp-base.tplg
+
+        ${pkgs.speaker-tune-sof-tplg}/bin/speaker-tune-sof-tplg \
+          --base-tplg sof-hda-generic-independent-hp-base.tplg \
+          --xml ${./thinkbook16p-tuning.xml} \
+          --out-tplg sof-hda-generic-independent-hp.tplg
 
         install -Dm444 sof-hda-generic-independent-hp.tplg \
           "$out/lib/firmware/intel/sof-ipc4-tplg/sof-hda-generic-independent-hp.tplg"

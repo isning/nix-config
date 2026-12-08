@@ -2,37 +2,14 @@
   config,
   lib,
   pkgs,
+  speaker-tune,
   ...
 }:
 
 with lib;
 
 let
-  cfgSpeaker = config.hardware.audio.speaker-tuning;
   cfgMic = config.hardware.audio.noise-suppression;
-
-  mkSpeakerPack =
-    name: opts:
-    pkgs.callPackage ./config-packages/speaker-tuning.nix {
-      inherit name;
-      inherit (opts)
-        nodeTarget
-        description
-        splAtZeroDbVolume
-        splAtReferenceVolume
-        referenceVolumePercent
-        standard
-        mode
-        fftSize
-        iirQuality
-        hardClip
-        hardClipRange
-        tunedPriority
-        hidePhysicalNode
-        enforcePhysicalVolume
-        crossfadeDurationMs
-        ;
-    };
 
   mkMicPack =
     name: opts:
@@ -51,116 +28,9 @@ let
 
 in
 {
-  options.hardware.audio = {
-    speaker-tuning = {
-      enable = mkEnableOption "hardware-specific speaker frequency compensation";
-      instances = mkOption {
-        type = types.attrsOf (
-          types.submodule (
-            { name, ... }:
-            {
-              options = {
-                enable = mkEnableOption "this instance";
-                nodeTarget = mkOption {
-                  type = types.str;
-                  description = "The physical ALSA sink node name (e.g., alsa_output.pci-0000_00_1f.3-platform-skl_had_dsp_generic.HiFi__Speaker__sink).";
-                };
-                description = mkOption {
-                  type = types.nullOr types.str;
-                  default = null;
-                  description = "Display name in sound settings. If null, auto-generated from hardware name.";
-                };
-                splAtReferenceVolume = mkOption {
-                  type = types.nullOr types.float;
-                  default = null;
-                  description = "Measured dB SPL at the listening position when the virtual speaker sink is set to referenceVolumePercent. The loudness curve is calibrated from this physical reference.";
-                };
-                referenceVolumePercent = mkOption {
-                  type = types.float;
-                  default = 95.0;
-                  description = "Virtual speaker volume (in percent) at which splAtReferenceVolume was measured.";
-                };
-                splAtZeroDbVolume = mkOption {
-                  type = types.nullOr types.float;
-                  default = null;
-                  description = "Compatibility calibration for a measurement at 100% volume. Prefer splAtReferenceVolume with referenceVolumePercent for new configurations.";
-                };
-                standard = mkOption {
-                  type = types.enum [
-                    "Flat"
-                    "ISO226-2003"
-                    "Fletcher-Munson"
-                    "Robinson-Dadson"
-                    "ISO226-2023"
-                  ];
-                  default = "ISO226-2023";
-                };
-                mode = mkOption {
-                  type = types.enum [
-                    "FFT"
-                    "IIR"
-                  ];
-                  default = "FFT";
-                };
-                fftSize = mkOption {
-                  type = types.enum [
-                    256
-                    512
-                    1024
-                    2048
-                    4096
-                    8192
-                    16384
-                  ];
-                  default = 4096;
-                };
-                iirQuality = mkOption {
-                  type = types.enum [
-                    "Fastest"
-                    "Low"
-                    "Normal"
-                    "High"
-                    "Best"
-                  ];
-                  default = "Normal";
-                };
-                hardClip = mkOption {
-                  type = types.bool;
-                  default = false;
-                };
-                hardClipRange = mkOption {
-                  type = types.float;
-                  default = 6.0;
-                  description = "Hard-clipping range in dB (0.0 to 24.0). Higher means softer clipping knee.";
-                };
-                tunedPriority = mkOption {
-                  type = types.nullOr types.int;
-                  default = null;
-                  description = "Optional priority.session for tuned virtual sink. null uses PipeWire/WirePlumber default.";
-                };
-                hidePhysicalNode = mkOption {
-                  type = types.bool;
-                  default = true;
-                  description = "Hide physical sink node by setting node.hidden and internal media.class.";
-                };
-                enforcePhysicalVolume = mkOption {
-                  type = types.bool;
-                  default = true;
-                  description = "Force physical sink volume to 100% and keep it there.";
-                };
-                crossfadeDurationMs = mkOption {
-                  type = types.ints.positive;
-                  default = 35;
-                  description = "Duration of each PipeWire graph crossfade. Curve changes are prepared only on the muted pair.";
-                };
-              };
-            }
-          )
-        );
-        default = { };
-      };
-    };
+  imports = [ speaker-tune.nixosModules.default ];
 
+  options.hardware.audio = {
     noise-suppression = {
       enable = mkEnableOption "hardware-level microphone noise suppression";
       instances = mkOption {
@@ -215,6 +85,8 @@ in
 
   config = mkMerge [
     {
+      nixpkgs.overlays = [ speaker-tune.overlays.default ];
+
       #============================= Audio(PipeWire) =======================
 
       # PipeWire is a new low-level multimedia framework.
@@ -252,15 +124,6 @@ in
         LimitNICE = "-20";
       };
     }
-
-    (mkIf cfgSpeaker.enable {
-      services.pipewire.configPackages = mapAttrsToList mkSpeakerPack (
-        filterAttrs (n: v: v.enable) cfgSpeaker.instances
-      );
-      services.pipewire.wireplumber.configPackages = mapAttrsToList mkSpeakerPack (
-        filterAttrs (n: v: v.enable) cfgSpeaker.instances
-      );
-    })
 
     (mkIf cfgMic.enable {
       services.pipewire.configPackages = mapAttrsToList mkMicPack (

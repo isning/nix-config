@@ -8,3 +8,4 @@ temp
 .temp
 # Noctalia v4 settings.json is no longer used (migrated to v5 TOML)
 # home/linux/gui/base/noctalia/config/settings.json
+hosts/saika/audio/thinkbook16p-tuning.xml

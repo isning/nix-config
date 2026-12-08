@@ -146,6 +146,7 @@ in
         # Source code spell checker
         typos = {
           enable = true;
+          excludes = [ "^hosts/saika/audio/thinkbook16p-tuning\\.xml$" ];
           settings = {
             write = true; # Automatically fix typos
             configPath = ".typos.toml"; # relative to the flake root
@@ -154,6 +155,7 @@ in
         };
         prettier = {
           enable = true;
+          excludes = [ "^hosts/saika/audio/thinkbook16p-tuning\\.xml$" ];
           settings = {
             write = true; # Automatically format files
             configPath = ".prettierrc.yaml"; # relative to the flake root
