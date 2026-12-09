@@ -13,7 +13,6 @@ let
 in
 {
   imports = [
-    nix-gaming.nixosModules.pipewireLowLatency
     nix-gaming.nixosModules.platformOptimizations
 
     # run anime games on Linux
@@ -58,8 +57,9 @@ in
       ];
     };
 
-    # see https://github.com/fufexan/nix-gaming/#pipewire-low-latency
-    services.pipewire.lowLatency.enable = true;
+    # PipeWire RT scheduling and dynamic quantum bounds are configured in
+    # modules/nixos/desktop/audio/default.nix so non-RT clients are not forced
+    # to 64/48000 or resample.quality=1.
     programs.steam.platformOptimizations.enable = true;
 
     # Optimise Linux system performance on demand

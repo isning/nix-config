@@ -1565,11 +1565,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796714156,
-        "narHash": "sha256-nUJiyHQYKmZF/lCc1AE9cH/Rd4rwP42ON0Y/Jg3fGfg=",
+        "lastModified": 1796783525,
+        "narHash": "sha256-CgMwhS9FToPjOOdyqeUbn+EllJr+95BNdlsZfEP/Y8o=",
         "owner": "isning",
         "repo": "speaker-tune",
-        "rev": "33eb902b367df19049d97e5167ff24952aac370a",
+        "rev": "ca01b104945de8aab6b5b2c44801c1686489421f",
         "type": "github"
       },
       "original": {

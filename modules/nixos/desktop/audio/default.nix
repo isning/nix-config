@@ -100,6 +100,13 @@ in
         alsa.support32Bit = true;
         pulse.enable = true;
         wireplumber.enable = true;
+        extraConfig.pipewire."10-audio-stability" = {
+          "context.properties" = {
+            "default.clock.quantum" = 1024;
+            "default.clock.min-quantum" = 256;
+            "cpu.zero.denormals" = true;
+          };
+        };
       };
       # rtkit is optional but recommended
       security.rtkit.enable = true;
