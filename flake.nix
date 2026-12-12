@@ -159,7 +159,7 @@
 
     open-design = {
       # Upstream retired its Nix flake; retain the last revision before its removal.
-      url = "github:nexu-io/open-design/db9ebb7ba84d81dffdd21de248cbcd992c791836";
+      url = "github:nexu-io/open-design/5898d2fe6b4fe3696dac5b813a52a2ddeabbff45";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
